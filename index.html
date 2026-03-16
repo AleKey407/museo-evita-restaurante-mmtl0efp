@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museo Evita Restaurante | Experiencia Ítalo-Porteña en Buenos Aires</title>
+    <meta name="description" content="Descubre el Museo Evita Restaurante en Buenos Aires, una experiencia gastronómica Ítalo-Porteña en una casona histórica con el patio más lindo de la ciudad. Platos gourmet, eventos y más.">
+    <meta name="keywords" content="restaurante museo evita, museo evita restaurante, gastronomia buenos aires, cocina italo-portena, patio restaurante buenos aires, casona historica buenos aires, eventos buenos aires, restaurante gourmet, almorzar buenos aires, cenar buenos aires, juan maria gutierrez 3926">
+    <link rel="canonical" href="https://www.museoevitarestaurante.com.ar/"> <!-- Reemplazar con URL real si existe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --color-primario: #2C3E50;
+            --color-secundario: #E74C3C;
+            --color-acento: #F39C12;
+            --color-blanco: #ffffff;
+            --color-gris-oscuro: #34495E;
+            --color-gris-claro: #BDC3C7;
+            --fuente-principal: 'Montserrat', sans-serif;
+            --fuente-secundaria: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            color: var(--color-gris-oscuro);
+            line-height: 1.6;
+            background-color: var(--color-blanco);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--fuente-secundaria);
+            color: var(--color-primario);
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(44, 62, 80, 0.8);
+            color: var(--color-blanco);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            background-color: var(--color-primario);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: var(--fuente-secundaria);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-blanco);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .navbar nav ul li {
+            margin-left: 25px;
+        }
+
+        .navbar nav ul li a {
+            color: var(--color-blanco);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar nav ul li a:hover {
+            color: var(--color-acento);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://via.placeholder.com/1920x1080/2C3E50/ffffff?text=Museo+Evita+Restaurante') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--color-blanco);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1.5s ease-out forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--fuente-secundaria);
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-blanco);
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .hero .cta-button {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: 2px solid var(--color-secundario);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .hero .cta-button:hover {
+            background-color: var(--color-blanco);
+            color: var(--color-secundario);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        #about {
+            padding: 80px 0;
+            background-color: var(--color-gris-claro);
+        }
+
+        #about .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        #about .text-content {
+            flex: 1;
+        }
+
+        #about h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primario);
+        }
+
+        #about p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        #about .highlight {
+            color: var(--color-secundario);
+            font-weight: 700;
+        }
+
+        #about .image-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        #about img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #about img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Menu Section */
+        #menu {
+            padding: 80px 0;
+            background-color: var(--color-blanco);
+            text-align: center;
+        }
+
+        #menu h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--color-primario);
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background-color: var(--color-blanco);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .menu-item h3 {
+            font-family: var(--fuente-secundaria);
+            font-size: 1.8rem;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+        }
+
+        .menu-item p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--color-gris-oscuro);
+        }
+
+        .menu-item .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-secundario);
+            margin-top: auto;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            padding: 80px 0;
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            text-align: center;
+        }
+
+        #testimonials h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--color-blanco);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .testimonial-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .testimonial-item .quote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .testimonial-item .author {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-acento);
+        }
+
+        .testimonial-item .author span {
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-item .fa-quote-left, .testimonial-item .fa-quote-right {
+            font-size: 2rem;
+            color: var(--color-acento);
+            opacity: 0.5;
+            margin: 0 10px;
+        }
+
+        /* Location Section */
+        #location {
+            padding: 80px 0;
+            background-color: var(--color-gris-claro);
+            text-align: center;
+        }
+
+        #location h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--color-primario);
+        }
+
+        .location-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--color-primario);
+        }
+
+        .location-info p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .location-info i {
+            color: var(--color-secundario);
+            margin-right: 10px;
+        }
+
+        .location-info a {
+            color: var(--color-primario);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .location-info a:hover {
+            color: var(--color-secundario);
+        }
+
+        .location-map {
+            flex: 1.5;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Reservations Section */
+        #reservations {
+            padding: 80px 0;
+            background-color: var(--color-blanco);
+            text-align: center;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://via.placeholder.com/1920x1080/F39C12/ffffff?text=Reserva+Tu+Mesa');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #reservations h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--color-primario);
+        }
+
+        #reservations p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--color-gris-oscuro);
+        }
+
+        .reservation-button {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            padding: 18px 35px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: 2px solid var(--color-secundario);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .reservation-button:hover {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            transform: translateY(-3px);
+            border-color: var(--color-primario);
+        }
+
+        /* Banner Agencia Digital */
+        .banner-agencia {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-agencia .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .banner-agencia p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .banner-agencia a {
+            color: var(--color-acento);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .banner-agencia a:hover {
+            color: var(--color-blanco);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-gris-oscuro);
+            color: var(--color-blanco);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        footer .social-links a {
+            color: var(--color-blanco);
+            margin: 0 10px;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+            background-color: #25D366;
+            color: var(--color-blanco);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 35px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+            .navbar nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            .navbar nav ul li {
+                margin: 0 15px;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            #about .container {
+                flex-direction: column;
+            }
+            #about .image-content {
+                margin-top: 30px;
+            }
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .location-content {
+                flex-direction: column;
+            }
+            .location-map {
+                width: 100%;
+            }
+            .banner-agencia .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero .cta-button {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+            #about h2, #menu h2, #testimonials h2, #location h2, #reservations h2 {
+                font-size: 2.5rem;
+            }
+            .menu-item, .testimonial-item {
+                padding: 20px;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float i {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">Museo Evita Restaurante</a>
+            <nav>
+                <ul>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#testimonials">Testimonios</a></li>
+                    <li><a href="#location">Ubicación</a></li>
+                    <li><a href="#reservations">Reservas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>El Sabor de la Historia</h1>
+            <p>Una experiencia Ítalo-Porteña única en el corazón de Buenos Aires.</p>
+            <a href="#reservations" class="cta-button">Reserva Tu Mesa Ahora</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="text-content">
+                <h2>Donde la Pasión se Encuentra con el Sabor</h2>
+                <p>Ubicado en una distinguida casona de principios del siglo XX, el Museo Evita Restaurante te invita a un viaje culinario inolvidable. Nuestro <span class="highlight">patio al aire libre</span>, considerado por muchos como el más hermoso de Buenos Aires, es el escenario perfecto para disfrutar de nuestra propuesta gastronómica.</p>
+                <p>Ofrecemos una refinada <span class="highlight">cocina Ítalo-Porteña con toques gourmet</span>, donde los sabores tradicionales se fusionan con la innovación. Nuestra carta se renueva constantemente, inspirada en la frescura de cada temporada.</p>
+            </div>
+            <div class="image-content">
+                <img src="https://via.placeholder.com/600x400/E74C3C/ffffff?text=Patio+Exclusivo" alt="Patio del Museo Evita Restaurante">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="container">
+            <h2>Nuestros Sabores</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/2C3E50/ffffff?text=Milanesa+a+la+Evita" alt="Milanesa a la Evita">
+                    <h3>Milanesa a la Evita</h3>
+                    <p>Clásica milanesa de ternera con un toque gourmet.</p>
+                    <div class="price">ARS $3.500</div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/E74C3C/ffffff?text=Pastel+de+Papa" alt="Pastel de Papa">
+                    <h3>Pastel de Papa Tradicional</h3>
+                    <p>Jugoso relleno de carne con puré cremoso.</p>
+                    <div class="price">ARS $3.200</div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/F39C12/ffffff?text=Risotto+Azafranado" alt="Risotto Azafranado">
+                    <h3>Risotto Azafranado con Mariscos</h3>
+                    <p>Arroz cremoso con azafrán y selección de mariscos frescos.</p>
+                    <div class="price">ARS $4.800</div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/34495E/ffffff?text=Ensalada+Primavera" alt="Ensalada de Primavera">
+                    <h3>Ensalada de Primavera Fresca</h3>
+                    <p>Verduras de estación, frutos secos y aderezo cítrico.</p>
+                    <div class="price">ARS $2.800</div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/BDC3C7/ffffff?text=Peras+al+Malbec" alt="Peras al Malbec">
+                    <h3>Peras al Malbec</h3>
+                    <p>Tiernas peras cocidas en vino tinto, con helado artesanal.</p>
+                    <div class="price">ARS $2.500</div>
+                </div>
+                <div class="menu-item">
+                    <img src="https://via.placeholder.com/300x200/2C3E50/ffffff?text=Parfait+Naranja" alt="Parfait de Naranja">
+                    <h3>Parfait de Naranja Cremoso</h3>
+                    <p>Postre refrescante con notas cítricas y crocante.</p>
+                    <div class="price">ARS $2.400</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>Lo Que Dicen Nuestros Visitantes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-item">
+                    <p class="quote"><i class="fas fa-quote-left"></i> La combinación de historia, arquitectura y gastronomía es sublime. El patio es realmente mágico. ¡Volveremos! <i class="fas fa-quote-right"></i></p>
+                    <p class="author">María G. <span>Buenos Aires</span></p>
+                </div>
+                <div class="testimonial-item">
+                    <p class="quote"><i class="fas fa-quote-left"></i> Una joya oculta en Palermo. Los platos tienen un sabor casero pero con una elegancia inigualable. El servicio, excelente. <i class="fas fa-quote-right"></i></p>
+                    <p class="author">Carlos R. <span>Córdoba</span></p>
+                </div>
+                <div class="testimonial-item">
+                    <p class="quote"><i class="fas fa-quote-left"></i> Si buscas una experiencia auténtica de Buenos Aires, este es el lugar. La carta Ítalo-Porteña es una delicia y el ambiente, incomparable. <i class="fas fa-quote-right"></i></p>
+                    <p class="author">Sofía L. <span>Rosario</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location">
+        <div class="container">
+            <h2>Encuéntranos</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Museo Evita Restaurante</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Juan María Gutiérrez 3926, C1425ARF</p>
+                    <p><i class="fas fa-city"></i> Palermo, Ciudad Autónoma de Buenos Aires, Argentina</p>
+                    <p><i class="fas fa-phone"></i> Teléfono: <a href="tel:01135605130">011 3560-5130</a></p>
+                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@museoevitarestaurante.com.ar">info@museoevitarestaurante.com.ar</a></p>
+                    <p><i class="fas fa-star"></i> Rating: N/A</p>
+                </div>
+                <div class="location-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.596249042038!2d-58.42910962457869!3d-34.57877106356998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5d7a1234567%3A0xabcdef1234567890!5m2!1s2023-10-27!8i10000" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservations">
+        <div class="container">
+            <h2>Reserva Tu Experiencia</h2>
+            <p>Te invitamos a vivir una velada inolvidable en el Museo Evita Restaurante. ¡Haz tu reserva hoy mismo!</p>
+            <a href="https://wa.me/5491135605130?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20una%20reserva%20en%20el%20Museo%20Evita%20Restaurante." class="reservation-button" target="_blank">Reservar por WhatsApp</a>
+        </div>
+    </section>
+
+    <section class="banner-agencia">
+        <div class="container">
+            <p>Sitio web diseñado y optimizado por <a href="https://www.tuagenciadigital.com.ar" target="_blank">Tu Agencia Digital</a></p>
+            <p><a href="https://www.tuagenciadigital.com.ar" target="_blank">Descubre nuestros servicios</a></p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Museo Evita Restaurante. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5491135605130?text=Hola%2C%20me%20gustar%C3%ADa%2
